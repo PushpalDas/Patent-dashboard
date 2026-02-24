@@ -1,0 +1,17 @@
+{
+    "sources": [
+        {
+            "label": "PIP",
+            "path": "temp/Dummy  dashboard PIP.xlsx"
+        },
+        {
+            "label": "K&K",
+            "path": "temp/Dummy dashboard K&K .xlsx"
+        },
+        {
+            "label": "Metayage",
+            "path": "temp/Dummy dashboard Metayage  .xlsx"
+        }
+    ],
+    "output_path": "temp/Consolidated Dashboard.xlsx"
+}

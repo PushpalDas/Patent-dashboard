@@ -1,0 +1,7 @@
+temp/
+__pycache__/
+*.pyc
+.env
+.env.example
+.cursor/
+*.plan.md
