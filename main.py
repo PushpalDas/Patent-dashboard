@@ -359,20 +359,24 @@ def _find_free_port(preferred: int) -> int:
     raise RuntimeError(f"No free port found near {preferred}")
 
 
+
 if __name__ == '__main__':
     from dotenv import load_dotenv
     load_dotenv()
 
-    preferred_port = int(os.getenv('PORT', '8000'))
-    port = _find_free_port(preferred_port)
+    port = int(os.getenv('PORT', '8000'))
+    host = os.getenv('HOST', '0.0.0.0')
 
-    if port != preferred_port:
-        print(
-            f"Port {preferred_port} is in use, using {port} instead. "
-            f"Set PORT={port} in .env to make this permanent.",
-            file=sys.stderr,
-        )
+    if host == '127.0.0.1':
+        preferred = port
+        port = _find_free_port(preferred)
+        if port != preferred:
+            print(
+                f"Port {preferred} is in use, using {port} instead.",
+                file=sys.stderr,
+            )
 
     import uvicorn
-    print(f"\n  Starting Patent Sync Service on http://127.0.0.1:{port}\n")
-    uvicorn.run(app, host='127.0.0.1', port=port, log_level='info')
+    print(f"\n  Starting Patent Sync Service on http://{host}:{port}\n")
+    uvicorn.run(app, host=host, port=port, log_level='info')
+
